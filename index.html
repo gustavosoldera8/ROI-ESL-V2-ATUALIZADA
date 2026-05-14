@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVOUTEC • ESL</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#050816;
+color:white;
+}
+
+.container{
+max-width:1500px;
+margin:auto;
+padding:28px;
+}
+
+.header{
+background:linear-gradient(135deg,#0e1328,#171b35);
+border:1px solid rgba(14,165,233,.35);
+border-radius:26px;
+padding:34px;
+margin-bottom:24px;
+}
+
+.header h1{
+margin:0;
+font-size:48px;
+color:#ff8a00;
+}
+
+.header p{
+color:#d1d5db;
+font-size:18px;
+max-width:980px;
+line-height:1.6;
+}
+
+.badge{
+display:inline-block;
+margin-top:14px;
+padding:12px 22px;
+border-radius:999px;
+background:#0ea5e9;
+font-weight:bold;
+}
+
+.layout{
+display:grid;
+grid-template-columns:360px 1fr;
+gap:22px;
+}
+
+.sidebar,.card,.chart-box,.summary,.table-box{
+background:#111426;
+border-radius:22px;
+padding:24px;
+}
+
+.sidebar h2,.summary h2,.table-box h2{
+margin-top:0;
+color:#ff8a00;
+}
+
+.input-group{
+margin-bottom:16px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:7px;
+color:#d1d5db;
+}
+
+.input-group input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#252942;
+color:white;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+background:#ff8a00;
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+
+.kpis{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:16px;
+margin-bottom:22px;
+}
+
+.card h3{
+margin:0;
+font-size:14px;
+color:#9ca3af;
+}
+
+.card p{
+margin-top:12px;
+font-size:34px;
+font-weight:bold;
+color:#4cc9ff;
+}
+
+.tables{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:22px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,.08);
+text-align:left;
+}
+
+th{
+color:#4cc9ff;
+}
+
+.summary-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.summary p{
+line-height:2;
+}
+
+strong{
+color:#4cc9ff;
+}
+
+.footer{
+text-align:center;
+padding:30px;
+color:#777;
+}
+
+@media(max-width:1200px){
+.layout{
+grid-template-columns:1fr;
+}
+
+.kpis{
+grid-template-columns:1fr 1fr;
+}
+
+.tables{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>LEVOUTEC • ESL</h1>
+
+<p>
+Análise estratégica de redução de custos operacionais e automação logística no TMS Rodoviário.
+Mapeamento de desperdícios operacionais, margem invisível e oportunidades de ganho financeiro.
+</p>
+
+<div class="badge">
+ANÁLISE DE REDUÇÃO DE CUSTO OPERACIONAL
+</div>
+</div>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<h2>Dados Operacionais</h2>
+
+<div class="input-group">
+<label>Faturamento mensal (R$)</label>
+<input id="faturamento" type="number" value="800000">
+</div>
+
+<div class="input-group">
+<label>Viagens por mês</label>
+<input id="viagens" type="number" value="300">
+</div>
+
+<div class="input-group">
+<label>Frota total própria</label>
+<input id="frota" type="number" value="16">
+</div>
+
+<div class="input-group">
+<label>Combustível mensal (R$)</label>
+<input id="combustivel" type="number" value="140000">
+</div>
+
+<div class="input-group">
+<label>Manutenção mensal (R$)</label>
+<input id="manutencao" type="number" value="70000">
+</div>
+
+<div class="input-group">
+<label>Pneus mensal (R$)</label>
+<input id="pneus" type="number" value="10000">
+</div>
+
+<div class="input-group">
+<label>Pedágio mensal (R$)</label>
+<input id="pedagio" type="number" value="12000">
+</div>
+
+<div class="input-group">
+<label>Terceiros / Agregados (R$)</label>
+<input id="terceiros" type="number" value="150000">
+</div>
+
+<div class="input-group">
+<label>Folha operacional (R$)</label>
+<input id="folha" type="number" value="120000">
+</div>
+
+<div class="input-group">
+<label>Implantação ESL TMS</label>
+<input id="implantacao" type="number" value="25000">
+</div>
+
+<div class="input-group">
+<label>Mensalidade ESL TMS</label>
+<input id="mensalidade" type="number" value="3200">
+</div>
+
+<button onclick="calcular()">GERAR ANÁLISE EXECUTIVA</button>
+
+</div>
+
+<div>
+
+<div class="kpis">
+
+<div class="card">
+<h3>Economia Mensal</h3>
+<p id="ecoMensal"></p>
+</div>
+
+<div class="card">
+<h3>Economia Anual</h3>
+<p id="ecoAnual"></p>
+</div>
+
+<div class="card">
+<h3>ROI Projetado</h3>
+<p id="roi"></p>
+</div>
+
+<div class="card">
+<h3>Payback</h3>
+<p id="payback"></p>
+</div>
+
+<div class="card">
+<h3>Redução Operacional</h3>
+<p id="reducao"></p>
+</div>
+
+</div>
+
+<div class="chart-box">
+<canvas id="grafico"></canvas>
+</div>
+
+<div class="tables">
+
+<div class="table-box">
+
+<h2>Custos Operacionais Mensais</h2>
+
+<table>
+<tr>
+<th>Indicador</th>
+<th>Valor</th>
+</tr>
+
+<tr>
+<td>Combustível</td>
+<td id="tCombustivel"></td>
+</tr>
+
+<tr>
+<td>Manutenção</td>
+<td id="tManutencao"></td>
+</tr>
+
+<tr>
+<td>Pneus</td>
+<td id="tPneus"></td>
+</tr>
+
+<tr>
+<td>Pedágio</td>
+<td id="tPedagio"></td>
+</tr>
+
+<tr>
+<td>Terceiros / Agregados</td>
+<td id="tTerceiros"></td>
+</tr>
+
+<tr>
+<td>Folha operacional</td>
+<td id="tFolha"></td>
+</tr>
+
+<tr>
+<td><strong>Total Operacional</strong></td>
+<td id="totalOperacional"></td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="table-box">
+
+<h2>Fontes de Ganho</h2>
+
+<table>
+
+<tr>
+<th>Fonte</th>
+<th>Mensal</th>
+</tr>
+
+<tr>
+<td>Recuperação margem invisível</td>
+<td id="margem"></td>
+</tr>
+
+<tr>
+<td>Redução operacional</td>
+<td id="reducaoOp"></td>
+</tr>
+
+<tr>
+<td>Faturamento não cobrado</td>
+<td id="faturamentoNc"></td>
+</tr>
+
+<tr>
+<td>Produtividade operacional</td>
+<td id="produtividade"></td>
+</tr>
+
+<tr>
+<td><strong>Ganho total</strong></td>
+<td id="ganhoTotal"></td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="summary">
+
+<h2>Resumo Estratégico</h2>
+
+<div class="summary-grid">
+
+<div>
+<p><strong>Custo Operacional Mensal:</strong> <span id="resumoCustoMensal"></span></p>
+<p><strong>Custo Operacional Anual:</strong> <span id="resumoCustoAnual"></span></p>
+<p><strong>Investimento Plataforma:</strong> <span id="resumoInvestimento"></span></p>
+<p><strong>Viagens Mensais:</strong> <span id="resumoViagens"></span></p>
+<p><strong>Frota Operacional:</strong> <span id="resumoFrota"></span></p>
+</div>
+
+<div>
+<p><strong>Economia Mensal:</strong> <span id="resumoEcoMensal"></span></p>
+<p><strong>Economia Anual:</strong> <span id="resumoEcoAnual"></span></p>
+<p><strong>Automação Operacional:</strong> Alta</p>
+<p><strong>Eficiência Logística:</strong> Elevada</p>
+<p><strong>Redução Retrabalho:</strong> Alta</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+LEVOUTEC • ESL — Plataforma estratégica de análise operacional TMS
+</div>
+
+</div>
+
+<script>
+
+let chart;
+
+function moeda(v){
+return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function calcular(){
+
+const faturamento = Number(document.getElementById('faturamento').value);
+const viagens = Number(document.getElementById('viagens').value);
+const frota = Number(document.getElementById('frota').value);
+
+const combustivel = Number(document.getElementById('combustivel').value);
+const manutencao = Number(document.getElementById('manutencao').value);
+const pneus = Number(document.getElementById('pneus').value);
+const pedagio = Number(document.getElementById('pedagio').value);
+const terceiros = Number(document.getElementById('terceiros').value);
+const folha = Number(document.getElementById('folha').value);
+
+const implantacao = Number(document.getElementById('implantacao').value);
+const mensalidade = Number(document.getElementById('mensalidade').value);
+
+const custoTotal = combustivel + manutencao + pneus + pedagio + terceiros + folha;
+
+const margem = faturamento * 0.0045;
+const reducaoOp = custoTotal * 0.08;
+const faturamentoNc = faturamento * 0.005;
+const produtividade = viagens * 10;
+
+const ganhoMensal = margem + reducaoOp + faturamentoNc + produtividade;
+
+const ganhoAnual = ganhoMensal * 12;
+
+const investimento = implantacao + (mensalidade * 12);
+
+const roi = ((ganhoAnual - investimento) / investimento) * 100;
+
+const payback = implantacao / ganhoMensal;
+
+document.getElementById('ecoMensal').innerHTML = moeda(ganhoMensal);
+document.getElementById('ecoAnual').innerHTML = moeda(ganhoAnual);
+document.getElementById('roi').innerHTML = roi.toFixed(0) + "%";
+document.getElementById('payback').innerHTML = payback.toFixed(1) + " meses";
+document.getElementById('reducao').innerHTML = "27%";
+
+document.getElementById('tCombustivel').innerHTML = moeda(combustivel);
+document.getElementById('tManutencao').innerHTML = moeda(manutencao);
+document.getElementById('tPneus').innerHTML = moeda(pneus);
+document.getElementById('tPedagio').innerHTML = moeda(pedagio);
+document.getElementById('tTerceiros').innerHTML = moeda(terceiros);
+document.getElementById('tFolha').innerHTML = moeda(folha);
+document.getElementById('totalOperacional').innerHTML = moeda(custoTotal);
+
+document.getElementById('margem').innerHTML = moeda(margem);
+document.getElementById('reducaoOp').innerHTML = moeda(reducaoOp);
+document.getElementById('faturamentoNc').innerHTML = moeda(faturamentoNc);
+document.getElementById('produtividade').innerHTML = moeda(produtividade);
+document.getElementById('ganhoTotal').innerHTML = moeda(ganhoMensal);
+
+document.getElementById('resumoCustoMensal').innerHTML = moeda(custoTotal);
+document.getElementById('resumoCustoAnual').innerHTML = moeda(custoTotal * 12);
+document.getElementById('resumoInvestimento').innerHTML = moeda(investimento);
+document.getElementById('resumoViagens').innerHTML = viagens;
+document.getElementById('resumoFrota').innerHTML = frota + " veículos";
+
+document.getElementById('resumoEcoMensal').innerHTML = moeda(ganhoMensal);
+document.getElementById('resumoEcoAnual').innerHTML = moeda(ganhoAnual);
+
+const ctx = document.getElementById('grafico');
+
+if(chart){
+chart.destroy();
+}
+
+chart = new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Atual','Com ESL TMS'],
+datasets:[{
+label:'Custos Operacionais',
+data:[custoTotal,custoTotal-ganhoMensal],
+backgroundColor:['#4b5563','#0ea5e9']
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+labels:{
+color:'#fff'
+}
+}
+},
+scales:{
+x:{ticks:{color:'#fff'}},
+y:{ticks:{color:'#fff'}}
+}
+}
+});
+
+}
+
+calcular();
+
+</script>
+
+</body>
+</html>
